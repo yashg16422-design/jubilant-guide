@@ -8,4 +8,4 @@ WORKDIR /
 COPY --from=build /out/server /usr/local/bin/server
 COPY web /web
 EXPOSE 8090
-CMD ["server", "-addr", ":8090"]
+CMD ["server"]
