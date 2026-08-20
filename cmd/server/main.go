@@ -14,6 +14,7 @@ import (
 	"encoding/csv"
 	"encoding/json"
 	"flag"
+	"os"
 	"io"
 	"log"
 	"net/http"
@@ -215,6 +216,9 @@ func handleAnalyze(w http.ResponseWriter, r *http.Request) {
 func main() {
 	addr := flag.String("addr", ":8090", "listen address")
 	flag.Parse()
+	if p := os.Getenv("PORT"); p != "" {
+		*addr = ":" + p
+	}
 	mux := http.NewServeMux()
 	mux.HandleFunc("POST /analyze", handleAnalyze)
 	mux.HandleFunc("POST /draft", handleDraft)
